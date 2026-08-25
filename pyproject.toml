@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kikeloader"
+version = "1.0.0"
+description = "Sideload .ipa and .tipa apps onto your iPhone with your Apple ID."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+authors = [{ name = "KikeLoader contributors" }]
+keywords = ["ios", "sideload", "ipa", "iphone"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Environment :: Win32 (MS Windows)",
+]
+dependencies = [
+    "pymobiledevice3>=10.0",
+    "customtkinter>=5.2.0",
+    "cryptography>=42.0.0",
+    "srp>=1.0.20",
+    "httpx>=0.27",
+    "keyring>=25.0",
+    "Pillow>=10.0",
+    "anisette>=1.2.4",
+    "certifi>=2024.0",
+    "truststore>=0.10.0",
+]
+
+[project.optional-dependencies]
+dnd = ["tkinterdnd2>=0.4.0"]
+
+[project.scripts]
+kikeloader = "kikeloader.__main__:main"
+
+[project.gui-scripts]
+kikeloader-gui = "kikeloader.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/hahayeit/Kike-Loader-IOS-20-26.6"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kikeloader = ["py.typed", "certs/*.pem"]
